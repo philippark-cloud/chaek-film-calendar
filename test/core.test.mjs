@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { status, overlaps, nearby, filterEvents, toICS, validate, esc, safeUrl, todayKST, fmtRange } from '../lib/core.mjs';
+import { status, overlaps, nearby, filterEvents, toICS, validate, esc, safeUrl, todayKST, fmtRange, dedupe, sameEvent } from '../lib/core.mjs';
 import { parseSeoul, parseKyobo } from '../lib/sources.mjs';
 import { parseGangnam, parseBandB, parseKinokuniya, parseAoyama, parseTsutaya, parseSanseido } from '../lib/sources-regional.mjs';
 import { parseBusanLib, parseDureraum, parseCalendar, parseUlsanLinks, parseUlsanDetail, parseJeonju, parseReadin, isTalk } from '../lib/sources-korea.mjs';
+import { parseList, parseDetail, isLecture, SITES } from '../lib/sources-libraries.mjs';
+import { parseInabooks, parseJinbu, parseEventus } from '../lib/sources-bookshops.mjs';
+import { SOURCES } from '../lib/sources.mjs';
 import { row, detail } from '../lib/view.mjs';
 const at = s => Date.parse(`${s}+09:00`);
 const ev = o => ({ id: 'a', type: 'talk', title: '강연', start: '2027-01-12', end: '2027-01-12', country: '대한민국', region: '서울', city: '서울', url: 'https://a.kr', source: 'https://a.kr', sourceKind: 'official', checked: '2026-12-27', ...o });
@@ -123,3 +126,35 @@ test('울산·전주·독서IN', () => {
   const [r] = ok(parseReadin('calendarIdx' + ri(5, '[경남] 저자 북토크') + ri(6, '[서울] 저자 북토크') + ri(7, '[부산] 체스교실'), T), 1);
   assert.equal(r.region, '경남'); assert.equal(isTalk('그림책 작가와 떠나는 여행'), false);
 });
+
+test('전국 도서관: 목록에서 작가 행사를 고르고 상세 항목표를 읽는다', () => {
+  const site = { key: 'x', name: '양주시 도서관', region: '경기', city: '양주', link: 'lectureDetail.do?lectureIdx={id}' };
+  const list = parseList(`<a href="#" onclick="javascript:fnDetail('7'); return false;">희망 [서점에서 만나는 작가] 이한별 작가의 「읽을 마음」</a><a onclick="fnDetail('8')">종이접기 교실</a>`, site, 'https://a.kr/intro/lectureList.do?p=1');
+  assert.deepEqual(list.map(x => x.url), ['https://a.kr/intro/lectureDetail.do?lectureIdx=7', 'https://a.kr/intro/lectureDetail.do?lectureIdx=8']);
+  const picked = list.filter(x => isLecture(x.title)); assert.equal(picked.length, 1);
+  const html = d => `<li><a>행사일정</a></li><li>이달의 책</li><table><tr><th>대 상</th><td>시민 : 20명</td></tr><tr><th><strong>강의기간(*)</strong></th><td><span>${d}(화)</span></td></tr><tr><th>강좌시간</th><td>화 14:00 ~16:00</td></tr><tr><th>장소</th><td>책방소풍</td></tr><tr><th>접수기간</th><td>2026. 12. 21. 09:00 ~ 2027. 1. 24. 18:00</td></tr></table>`;
+  const [e] = ok(parseDetail(html('2027.01.26'), site, picked[0], T), 1);
+  assert.equal(e.title, '[서점에서 만나는 작가] 이한별 작가의 「읽을 마음」'); assert.equal(e.start, '2027-01-26'); assert.equal(e.time, '14:00–16:00'); assert.equal(e.venue, '책방소풍');
+  assert.deepEqual([e.booking.opens, e.booking.closes], ['2026-12-21', '2027-01-24']);
+  assert.deepEqual(parseDetail(html('2026.11.26'), site, picked[0], T), []); assert.throws(() => parseDetail('<html>점검 중</html>', site, picked[0], T));
+  assert.ok(isLecture('인문학 특강: 조선의 왕')); assert.ok(!isLecture('초등 인문학 특강')); assert.ok(!isLecture('시집 필사 인문학 산책'));
+  assert.equal(filterEvents([e], { place: 'bookshop' }, at('2026-12-27T00:00:00')).length, 1);
+  assert.equal(new Set(Object.keys(SOURCES)).size, Object.keys(SOURCES).length); assert.ok(SITES.every(s => s.list.startsWith('http') && SOURCES[s.key]?.[0] === SITES.find(x => x.key === s.key).name));
+});
+test('동네책방: 최인아책방은 해를 넘겨도 날짜가 맞고 지난 행사는 뺀다', () => {
+  const a = (id, t) => `<a href="/product/x/${id}/category/24/display/3/"><img src="a.jpg" alt="${t}"></a>`;
+  const got = ok(parseInabooks(a(261, '스페셜 북토크_박병철 작가와 함께 | 12월 29일') + a(265, '오십, 살 집을 생각하다 | 1월 6일') + a(260, '피아니스트 | 12월 16일') + a(72, '나민애 저자 | 1월 10일'.replace('1월 10일', '11월 5일')), T), 2);
+  assert.deepEqual(got.map(e => [e.start, e.title]), [['2027-01-06', '『오십, 살 집을 생각하다』 북토크'], ['2026-12-29', '스페셜 북토크: 박병철 작가와 함께']]);
+  const j = (id, t, k, d) => `<li><a href="/events/${id}">${t}</a> — ${k}, ${d}</li>`;
+  assert.equal(ok(parseJinbu(j('event_1', '해외문학 강독회', '진부낭독회', '2027년 1월 14일(목)') + j('b2', '책 모임', '독서모임', '2027년 1월 15일(금)') + j('c3', '북토크', '북토크', '2026년 11월 5일(목)'), T), 1)[0].start, '2027-01-14');
+  const x = (o = {}) => Object.fromEntries(Object.entries({ id: 5, subdomain: 'shop', title: '김하나 작가 북토크', start_date: '2027-01-09T10:00:00Z', close_date: '2027-01-09T12:00:00Z', area_detail: '제주특별자치도 제주시', app_title: '소리책방', ...o }).map(([k, raw]) => [k, { raw }]));
+  const [e] = ok(parseEventus([x(), x({ id: 6, area_detail: '온라인' }), x({ id: 7, title: '힐링콘서트 무료 강연' }), x({ id: 8, close_date: '2027-03-31T12:00:00Z' })], T), 1);
+  assert.deepEqual([e.region, e.city, e.time, e.url], ['제주', '제주', '19:00–21:00', 'https://event-us.kr/shop/event/5']);
+});
+test('겹치는 행사는 하나로, 다른 행사는 그대로', () => {
+  const a = ev({ id: '1', region: '경기', city: '포천', title: '나태주 시인 초청 인문학 특강' }), b = ev({ id: '2', region: '경기', city: '포천', title: '[인문학 특강] 나태주 시인과의 만남 -시가 건네는 위로', via: 'pocheon' });
+  assert.deepEqual(dedupe([a, b]).map(e => e.id), ['1']);
+  assert.ok(!sameEvent(a, { ...b, start: '2027-01-13' })); assert.ok(!sameEvent(a, { ...b, title: '김하나 작가 북토크' })); assert.ok(!sameEvent(a, { ...b, city: '용인' }));
+  assert.ok(!sameEvent(ev({ time: '10:00' }), ev({ time: '14:00' })));
+});
+test('한국과 일본 일정만 받는다', () => { assert.ok(validate(ev({ country: '프랑스' })).includes('country')); assert.ok(!validate(ev({ country: '일본' })).includes('country')); });

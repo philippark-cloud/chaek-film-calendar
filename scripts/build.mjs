@@ -1,13 +1,12 @@
 // data/*.json + src → dist/ (정적 사이트). SITE_URL 을 주면 sitemap 과 canonical 도 만든다.
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
-import { validate, byDate, esc, todayKST, toICS, fmtRange, placeOf, status } from '../lib/core.mjs';
+import { validate, dedupe, byDate, esc, todayKST, toICS, fmtRange, placeOf, status } from '../lib/core.mjs';
 import { detail } from '../lib/view.mjs';
 const root = new URL('../', import.meta.url), dist = new URL('dist/', root);
 const read = async (p, d) => { try { return JSON.parse(await readFile(new URL(p, root), 'utf8')); } catch (e) { if (e.code === 'ENOENT' && d) return d; throw e; } };
 const manual = await read('data/events.json'), auto = await read('data/collected.json', []);
-// 직접 정리한 일정이 우선. 같은 날 같은 제목이면 자동 수집분은 뺀다.
-const key = e => `${e.start}|${e.title.replace(/\s/g, '')}`, taken = new Set(manual.map(key));
-const all = [...manual, ...auto.filter(e => !taken.has(key(e)))].sort(byDate);
+// 직접 정리한 일정, 신청 기간이 있는 일정 순으로 남기고 겹치는 것은 뺀다.
+const all = dedupe([...manual, ...auto.filter(e => e.booking?.opens), ...auto.filter(e => !e.booking?.opens)]).sort(byDate);
 const ids = new Set(), bad = [];
 for (const e of all) { const v = validate(e); if (ids.has(e.id)) v.push('id 중복'); ids.add(e.id); if (v.length) bad.push(`${e.id}: ${v.join(', ')}`); }
 if (bad.length) { console.error(`데이터 오류\n${bad.join('\n')}`); process.exit(1); }

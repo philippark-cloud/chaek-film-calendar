@@ -7,7 +7,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const VIEWS = { list: '목록', cal: '달력', year: '한 해' };
 const p = new URLSearchParams(location.search);
 const pick = (k, ok) => (ok.includes(p.get(k)) ? p.get(k) : '');
-const f = { type: pick('type', Object.keys(TYPES)), scope: pick('scope', ['kr', 'abroad']), place: p.get('place') || '', quick: pick('quick', ['open', 'closing', 'near']), q: p.get('q') || '', view: pick('view', Object.keys(VIEWS)) || 'list' };
+const f = { type: pick('type', Object.keys(TYPES)), scope: pick('scope', ['kr', 'jp']), place: p.get('place') || '', quick: pick('quick', ['open', 'closing', 'near']), q: p.get('q') || '', view: pick('view', Object.keys(VIEWS)) || 'list' };
 let calMonth = todayKST().slice(0, 7);
 
 const seg = (el, items, cur, key) => { el.innerHTML = items.map(([v, l]) => `<button type="button" data-set="${key}" data-v="${v}" aria-pressed="${v === cur}">${l}</button>`).join(''); };
@@ -46,18 +46,18 @@ function yearView(ev) {
     }).join('');
     return es.length ? `<h3>${label}</h3><div class="lane" style="height:${ends.length * 26 + 6}px">${bars}</div>` : '';
   };
-  return `<p class="sub">옆으로 밀어서 보세요. 빗금은 날짜가 발표되지 않은 예상 시기예요.</p><div class="yearwrap" tabindex="0" aria-label="한 해 일정"><div class="year" style="width:${W}px"><div class="months">${months.map((m, i) => `<span style="left:${x(`${m}-01`).toFixed(1)}px">${i === 0 || m.endsWith('-01') ? monthLabel(m) : `${+m.slice(5)}월`}</span>`).join('')}</div>${lane('영화제·기획전', 'film', ev.filter(e => e.type === 'film'))}${lane('저자 강연', 'talk', ev.filter(e => e.type === 'talk'))}${lane('도서전·문학축제', 'book', ev.filter(e => e.type === 'book'))}</div></div>`;
+  return `<p class="sub">옆으로 밀어서 보세요. 빗금은 날짜가 발표되지 않은 예상 시기예요.</p><div class="yearwrap" tabindex="0" aria-label="한 해 일정"><div class="year" style="width:${W}px"><div class="months">${months.map((m, i) => `<span style="left:${x(`${m}-01`).toFixed(1)}px">${i === 0 || m.endsWith('-01') ? monthLabel(m) : `${+m.slice(5)}월`}</span>`).join('')}</div>${lane('영화제·기획전', 'film', ev.filter(e => e.type === 'film'))}${lane('강연·북토크', 'talk', ev.filter(e => e.type === 'talk'))}${lane('도서전·문학축제', 'book', ev.filter(e => e.type === 'book'))}</div></div>`;
 }
 
 function render() {
   const ev = filterEvents(EVENTS, f);
   seg($('#types'), [['', '전체'], ...Object.entries(TYPES)], f.type, 'type');
-  seg($('#scopes'), [['', '국내외'], ['kr', '국내'], ['abroad', '해외']], f.scope, 'scope');
+  seg($('#scopes'), [['', '전체'], ['kr', '한국'], ['jp', '일본']], f.scope, 'scope');
   seg($('#views'), Object.entries(VIEWS), f.view, 'view');
   $$('[data-quick]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.quick === f.quick); b.querySelector('b').textContent = filterEvents(EVENTS, { ...f, quick: b.dataset.quick }).length; });
   const cnt = new Map(); filterEvents(EVENTS, { ...f, place: '' }).forEach(e => { const k = placeKey(e); if (k && !Object.hasOwn(AREAS, k)) cnt.set(k, (cnt.get(k) || 0) + 1); });
   if (f.place && !Object.hasOwn(AREAS, f.place) && !cnt.has(f.place)) cnt.set(f.place, 0);
-  $('#places').innerHTML = Object.entries(AREAS).filter(([k]) => k === f.place || !f.scope || (f.scope === 'abroad') === (k === 'tokyo')).map(([k, [l]]) => `<button type="button" class="area" data-set="place" data-v="${k}" aria-pressed="${k === f.place}">${l} <b>${filterEvents(EVENTS, { ...f, place: k }).length}</b></button>`).join('') + [...cnt].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko')).map(([k, n]) => `<button type="button" data-set="place" data-v="${esc(k)}" aria-pressed="${k === f.place}">${esc(k)} <b>${n}</b></button>`).join('');
+  $('#places').innerHTML = Object.entries(AREAS).filter(([k]) => k === f.place || !f.scope || (f.scope === 'jp') === (k === 'tokyo')).map(([k, [l]]) => `<button type="button" class="area" data-set="place" data-v="${k}" aria-pressed="${k === f.place}">${l} <b>${filterEvents(EVENTS, { ...f, place: k }).length}</b></button>`).join('') + [...cnt].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko')).map(([k, n]) => `<button type="button" data-set="place" data-v="${esc(k)}" aria-pressed="${k === f.place}">${esc(k)} <b>${n}</b></button>`).join('');
   $('#count').textContent = `${ev.length}개 일정`;
   $('#out').innerHTML = !ev.length ? `<div class="empty"><p>조건에 맞는 일정이 없어요.</p><button class="btn" type="button" id="reset">조건 모두 지우기</button></div>` : { list: listView, cal: calView, year: yearView }[f.view](ev);
   const u = new URLSearchParams(Object.entries(f).filter(([k, v]) => v && !(k === 'view' && v === 'list')));
@@ -122,6 +122,6 @@ const refresh = () => {
 };
 addEventListener('mychange', refresh); addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 const live = filterEvents(EVENTS, {}), n = t => live.filter(e => e.type === t).length;
-$('#summary').textContent = `영화제·기획전 ${n('film')}개, 저자 강연 ${n('talk')}개, 도서전·문학축제 ${n('book')}개를 날짜순으로 모았어요.`;
+$('#summary').textContent = `영화제·기획전 ${n('film')}개, 강연·북토크 ${n('talk')}개, 도서전·문학축제 ${n('book')}개를 날짜순으로 모았어요.`;
 $('#built').textContent = `${fmtDay(BUILT, true)} 갱신`;
 render(); renderMine(); route();

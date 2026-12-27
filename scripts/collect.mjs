@@ -35,4 +35,6 @@ const parts = await Promise.all(Object.entries(SOURCES).map(async ([key, [name, 
   }
 }));
 await writeFile(file, JSON.stringify([...new Map(parts.flat().map(e => [e.id, e])).values()].sort(byDate), null, 1) + '\n');
-if (failed) process.exitCode = 1;
+// 도서관 누리집이 많아 하루 한두 곳은 늘 끊긴다. 다섯에 하나 넘게 실패했을 때만 실패로 알린다.
+console.log(`출처 ${parts.length}곳 중 ${failed}곳 실패`);
+if (failed > parts.length / 5) process.exitCode = 1;

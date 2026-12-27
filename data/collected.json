@@ -1,5 +1,28 @@
 [
  {
+  "id": "chuncheon-EVNT000000000012102",
+  "type": "talk",
+  "title": "2026년 12월 인문학 강좌 (온라인 ZOOM)",
+  "start": "2026-12-03",
+  "end": "2026-12-31",
+  "country": "대한민국",
+  "region": "강원",
+  "city": "춘천",
+  "venue": "춘천시립도서관 온라인(ZOOM 회의)",
+  "people": "김진각",
+  "audience": "성인 접수 대상 출생연도(년생) 1945 ~ 2007",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "opens": "2026-11-17",
+   "closes": "2026-12-29"
+  },
+  "url": "https://library.chuncheon.go.kr/book-event/event-application/view/?eventId=EVNT_000000000012102",
+  "source": "https://library.chuncheon.go.kr/book-event/event-application/view/?eventId=EVNT_000000000012102",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "chuncheon"
+ },
+ {
   "id": "dureraum-20261207001",
   "type": "film",
   "country": "대한민국",
@@ -69,6 +92,25 @@
   "time": "11:00–13:00",
   "venue": "本屋B&B (시모키타자와)",
   "url": "https://bookandbeer.com/event/bb20261227a/"
+ },
+ {
+  "id": "inabooks-261",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://inabooks.com/product/x/261/",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "inabooks",
+  "title": "스페셜 북토크: 광화문글판 박병철 작가와 함께",
+  "start": "2026-12-29",
+  "end": "2026-12-29",
+  "region": "서울",
+  "city": "강남구",
+  "venue": "최인아책방",
+  "booking": {
+   "method": "최인아책방 누리집 예매"
+  },
+  "url": "https://inabooks.com/product/x/261/"
  },
  {
   "id": "dureraum-20261222001",
@@ -156,6 +198,49 @@
   "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004838"
  },
  {
+  "id": "anyang-13862",
+  "type": "talk",
+  "title": "[겨울방학 특강] 그림책 <설날 한상> 양주현 작가와의 만남",
+  "start": "2027-01-06",
+  "end": "2027-01-06",
+  "time": "11:00–13:00",
+  "country": "대한민국",
+  "region": "경기",
+  "city": "안양",
+  "venue": "큰샘어린이도서관 5층 놀샘별샘",
+  "people": "양주현 작가",
+  "audience": "어린이 / 초등 전학년",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "opens": "2026-12-22",
+   "closes": "2027-01-04"
+  },
+  "url": "https://lib.anyang.go.kr/intro/menu/10030/program/30015/lectureDetail.do?lectureIdx=13862",
+  "source": "https://lib.anyang.go.kr/intro/menu/10030/program/30015/lectureDetail.do?lectureIdx=13862",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "anyang"
+ },
+ {
+  "id": "inabooks-265",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://inabooks.com/product/x/265/",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "inabooks",
+  "title": "『오십, 살 집을 생각하다』 북토크",
+  "start": "2027-01-06",
+  "end": "2027-01-06",
+  "region": "서울",
+  "city": "강남구",
+  "venue": "최인아책방",
+  "booking": {
+   "method": "최인아책방 누리집 예매"
+  },
+  "url": "https://inabooks.com/product/x/265/"
+ },
+ {
   "id": "jeonju-RE0004840",
   "type": "talk",
   "country": "대한민국",
@@ -222,6 +307,29 @@
    "method": "서점 예약",
    "state": "closed"
   }
+ },
+ {
+  "id": "chuncheon-EVNT000000000012336",
+  "type": "talk",
+  "title": "2027년 1월 인문학 강좌",
+  "start": "2027-01-07",
+  "end": "2027-01-28",
+  "country": "대한민국",
+  "region": "강원",
+  "city": "춘천",
+  "venue": "춘천 시립도서관 2층 시청각실",
+  "people": "현정아",
+  "audience": "성인 접수 대상 출생연도(년생) 1945 ~ 2006",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "opens": "2026-12-15",
+   "closes": "2027-01-27"
+  },
+  "url": "https://library.chuncheon.go.kr/book-event/event-application/view/?eventId=EVNT_000000000012336",
+  "source": "https://library.chuncheon.go.kr/book-event/event-application/view/?eventId=EVNT_000000000012336",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "chuncheon"
  },
  {
   "id": "jeonju-RE0004839",
@@ -380,6 +488,76 @@
   "people": "전보라"
  },
  {
+  "id": "eunpyeong-241411",
+  "type": "talk",
+  "title": "[상림] 작가와의 만남 \"내 삶의 다음 페이지\" 참여자 모집",
+  "start": "2027-01-09",
+  "end": "2027-01-09",
+  "country": "대한민국",
+  "region": "서울",
+  "city": "은평구",
+  "venue": "구립상림도서관 2층 생태교육실",
+  "people": "함현수 작가",
+  "audience": "성인 / 성인",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "opens": "2026-12-26",
+   "closes": "2027-01-09"
+  },
+  "url": "https://www.eplib.or.kr/intro/menu/10122/program/30028/eventLectureDetail.do?lectureIdx=241411",
+  "source": "https://www.eplib.or.kr/intro/menu/10122/program/30028/eventLectureDetail.do?lectureIdx=241411",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "eunpyeong"
+ },
+ {
+  "id": "yongin-138481",
+  "type": "talk",
+  "title": "[신봉] 개관기념 작가초청강연회 「이희영 작가초청강연회」",
+  "start": "2027-01-09",
+  "end": "2027-01-09",
+  "time": "14:00–16:00",
+  "country": "대한민국",
+  "region": "경기",
+  "city": "용인",
+  "venue": "신봉도서관 다목적실",
+  "audience": "중등 고등 성인 어르신 부모 가족 (청소년(중학생)~성인 60명)",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "opens": "2026-12-29",
+   "closes": "2027-01-07"
+  },
+  "url": "https://lib.yongin.go.kr/intro/menu/10070/program/30027/lectureDetail.do?lectureIdx=138481",
+  "source": "https://lib.yongin.go.kr/intro/menu/10070/program/30027/lectureDetail.do?lectureIdx=138481",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "yongin"
+ },
+ {
+  "id": "songpa-632587",
+  "type": "talk",
+  "title": "「산 사람이 살았네 」최도영 작가와의 만남",
+  "start": "2027-01-09",
+  "end": "2027-01-09",
+  "time": "15:00–16:00",
+  "country": "대한민국",
+  "region": "서울",
+  "city": "송파구",
+  "venue": "송파구립도서관 3층 물동그라미극장",
+  "people": "최도영 작가",
+  "audience": "(아동) 초등 3~6학년(2026년 기준, 2014~2017년생) 20명",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "opens": "2026-12-31",
+   "closes": "2027-01-03"
+  },
+  "url": "https://www.splib.or.kr/intro/menu/10052/program/30014/eventDetail.do?eventIdx=632587",
+  "source": "https://www.splib.or.kr/intro/menu/10052/program/30014/eventDetail.do?eventIdx=632587",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "songpa"
+ },
+ {
   "id": "bandb-20270109-hce",
   "type": "talk",
   "country": "일본",
@@ -458,6 +636,25 @@
    "method": "온라인 예매",
    "state": "open"
   }
+ },
+ {
+  "id": "inabooks-267",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://inabooks.com/product/x/267/",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "inabooks",
+  "title": "『흰 밤 검은 낮』 북토크",
+  "start": "2027-01-12",
+  "end": "2027-01-12",
+  "region": "서울",
+  "city": "강남구",
+  "venue": "최인아책방",
+  "booking": {
+   "method": "최인아책방 누리집 예매"
+  },
+  "url": "https://inabooks.com/product/x/267/"
  },
  {
   "id": "kinokuniya-1796866077",
@@ -657,6 +854,25 @@
    "closes": "2027-01-12"
   },
   "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004843"
+ },
+ {
+  "id": "jinbu-event1797478572747",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://www.jinbubooks.com/events/event_1797478572747",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jinbu",
+  "title": "해외문학 강독회",
+  "start": "2027-01-14",
+  "end": "2027-01-14",
+  "region": "서울",
+  "city": "마포구",
+  "venue": "진부책방",
+  "booking": {
+   "method": "진부책방 누리집 예약"
+  },
+  "url": "https://www.jinbubooks.com/events/event_1797478572747"
  },
  {
   "id": "sanseido-10826",
@@ -1225,6 +1441,31 @@
   }
  },
  {
+  "id": "pocheon-7143",
+  "type": "talk",
+  "title": "[인문학 특강] 나태주 시인과의 만남 -시가 건네는 위로, 꽃처럼 피어나는 삶",
+  "start": "2027-01-26",
+  "end": "2027-01-26",
+  "time": "19:00–20:40",
+  "country": "대한민국",
+  "region": "경기",
+  "city": "포천",
+  "venue": "포천시청 신관 2층 대회의실",
+  "people": "나태주",
+  "audience": "시민 200명",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "state": "closed",
+   "opens": "2026-12-21",
+   "closes": "2027-01-24"
+  },
+  "url": "https://lib.pocheon.go.kr/intro/menu/10047/program/30014/lectureDetail.do?lectureIdx=7143",
+  "source": "https://lib.pocheon.go.kr/intro/menu/10047/program/30014/lectureDetail.do?lectureIdx=7143",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "pocheon"
+ },
+ {
   "id": "kinokuniya-1794230308",
   "type": "talk",
   "country": "일본",
@@ -1286,6 +1527,28 @@
    "closes": "2027-01-26"
   },
   "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004852"
+ },
+ {
+  "id": "pyeongtaek-924950",
+  "type": "talk",
+  "title": "2027년 1월 야간인문학 <인문학의 숲>-류한수 교수 강연",
+  "start": "2027-01-28",
+  "end": "2027-01-28",
+  "time": "19:00–21:00",
+  "country": "대한민국",
+  "region": "경기",
+  "city": "평택",
+  "venue": "비전도서관 3층 시청각실",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "opens": "2026-12-24",
+   "closes": "2027-01-25"
+  },
+  "url": "https://www.ptlib.go.kr/intro/menu/10025/program/30025/lectureDetail.do?lectureIdx=924950",
+  "source": "https://www.ptlib.go.kr/intro/menu/10025/program/30025/lectureDetail.do?lectureIdx=924950",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "pyeongtaek"
  },
  {
   "id": "aoyama-15555592159485",
