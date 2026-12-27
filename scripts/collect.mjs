@@ -5,15 +5,23 @@ import { todayKST, validate, byDate } from '../lib/core.mjs';
 const file = new URL('../data/collected.json', import.meta.url);
 const prev = JSON.parse(await readFile(file, 'utf8').catch(e => { if (e.code === 'ENOENT') return '[]'; throw e; }));
 const today = todayKST(); let failed = 0;
+// GitHub 서버(해외)에서는 연결이 막히는 출처. 국내에서 npm run collect 를 돌릴 때만 갱신된다.
+const KOREA_ONLY = new Set(['jeonju']);
+// 오래된 '신청 가능'은 믿을 수 없으므로 상태만 지운다.
+const stale = key => prev.filter(e => e.via === key).map(e => (e.checked < today && e.booking?.state === 'open' ? { ...e, booking: { ...e.booking, state: undefined } } : e));
 const parts = await Promise.all(Object.entries(SOURCES).map(async ([key, [name, run]]) => {
+  if (process.env.GITHUB_ACTIONS && KOREA_ONLY.has(key)) {
+    const keep = stale(key);
+    console.log(`${name}: 해외 서버에서 접속되지 않아 건너뛰어요. 지난 결과 ${keep.length}건을 유지해요.`);
+    return keep;
+  }
   try {
     const got = (await run(today, get)).filter(e => { const bad = validate(e); if (bad.length) console.warn(`  제외 ${e.id}: ${bad.join(', ')}`); return !bad.length; });
     console.log(`${name}: ${got.length}건`);
     return got;
   } catch (err) {
     failed++;
-    // 오래된 '신청 가능'은 믿을 수 없으므로 상태만 지운다.
-    const keep = prev.filter(e => e.via === key).map(e => (e.checked < today && e.booking?.state === 'open' ? { ...e, booking: { ...e.booking, state: undefined } } : e));
+    const keep = stale(key);
     console.error(`${name}: 수집 실패 (${err.message}). 지난 결과 ${keep.length}건을 유지해요.`);
     return keep;
   }
