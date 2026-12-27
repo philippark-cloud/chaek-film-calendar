@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { status, overlaps, nearby, filterEvents, toICS, validate, esc, safeUrl, todayKST, fmtRange } from '../lib/core.mjs';
 import { parseSeoul, parseKyobo } from '../lib/sources.mjs';
 import { parseGangnam, parseBandB, parseKinokuniya, parseAoyama, parseTsutaya, parseSanseido } from '../lib/sources-regional.mjs';
+import { parseBusanLib, parseDureraum, parseCalendar, parseUlsanLinks, parseUlsanDetail, parseJeonju, parseReadin, isTalk } from '../lib/sources-korea.mjs';
 import { row, detail } from '../lib/view.mjs';
 const at = s => Date.parse(`${s}+09:00`);
 const ev = o => ({ id: 'a', type: 'talk', title: '강연', start: '2027-01-12', end: '2027-01-12', country: '대한민국', region: '서울', city: '서울', url: 'https://a.kr', source: 'https://a.kr', sourceKind: 'official', checked: '2026-12-27', ...o });
@@ -94,4 +95,31 @@ test('도쿄 서점 수집기', () => {
   assert.equal(ok(parseTsutaya(t('2027. 01.17(日)', '【イベント】記念トーク') + t('2027.01.02(土) - 01.20(水)', 'トークフェア'), T, '六本木'), 1)[0].title, '記念トーク');
   assert.equal(ok(parseSanseido('class="news_txt"><div class="date"> 開催日： 2027年01月23日</div><a href="https://jinbocho.books-sanseido.co.jp/events/10829">1/23(土)林家たい平トークイベント</a>[<a rel="tag">神保町本店</a>]', T), 1)[0].title, '林家たい平トークイベント');
   for (const f of [parseBandB, parseKinokuniya, parseTsutaya, parseSanseido]) assert.throws(() => f('<html></html>', T));
+});
+test('부산 바로가기는 부산 일정만 모은다', () => {
+  assert.deepEqual(filterEvents([ev({ id: 'b', region: '부산', city: '해운대구' }), ev({ id: 's' })], { place: '부산' }, at('2026-12-27T00:00:00')).map(e => e.id), ['b']);
+});
+test('부산도서관·영화의전당·구립 달력', () => {
+  const tr = (id, t, st, d = '2027-01-09') => `<tr class="status_0"><td data-th="분류"><span>독서문화행사</span></td><td data-th="제목"><a class="detail-btn" data-keyValue1="h31" data-keyValue2="11" data-keyValue3="1" data-keyValue4="${id}" data-keyValue5="16">${t}</a><dd class="con">장소 : 모들락극장</dd><dd class="con">대상 : 시민</dd></td><td data-th="행사기간">${d} <span>( 토 ) 14:00 ~ 16:00</span></td><td data-th="접수기간">2026-12-28&nbsp;10:00 ~ 2027-01-05</td><td data-th="접수상태"><span>${st}</span></td></tr>`;
+  const [a, b] = parseBusanLib('<input name="teach_idx"/>' + tr(1, '✨[마감]김애란 작가 북콘서트 <집 나간 독서력>', '신청대기') + tr(2, '정보라 북토크', '대기자신청') + tr(3, '지난 북토크', '수강종료', '2026-12-01'), T);
+  assert.equal(a.title, '김애란 작가 북콘서트 <집 나간 독서력>'); assert.equal(a.time, '14:00–16:00'); assert.equal(a.venue, '부산도서관 모들락극장'); assert.deepEqual(validate(a), []);
+  assert.equal(status(a, at('2026-12-27T12:00:00')).key, 'soon'); assert.equal(status(b, at('2026-12-29T12:00:00')).key, 'closed');
+  assert.throws(() => parseBusanLib('<html>점검 중</html>', T));
+  const li = (c, t, d) => `<li class="poster"></li><li class="title"><a href="progMovList.do?rbsIdx=61&progCode=${c}" title="">${t}</a><ul><li>${d}</li><li>일반 7,000원 / 우대 4,000원</li></ul></li>`;
+  const [f] = ok(parseDureraum('<div class="list_prm">' + li(9, '[시네마테크] 영국식 로맨스', '2026-12-29&nbsp;~&nbsp;2027-01-24') + li(8, '2027 인디스데이', '2027-01-01&nbsp;~&nbsp;2027-12-31'), T), 1);
+  assert.equal(f.title, '영국식 로맨스'); assert.equal(f.type, 'film'); assert.equal(f.price, '일반 7,000원');
+  const cal = "function initText(){} <a href=\"javascript:initText('BBS_1','2027-01-10','2027-01-10','시간: 10:30~12:00/장소 : 강당','77','','','[재송] 신민재 작가와의 만남');\"> <a href=\"javascript:initText('BBS_1','2027-01-11','2027-01-11','x','78','','','글놀이터 독서회');\">";
+  const [c] = ok(parseCalendar(cal, T, 'haeundae'), 1); assert.equal(c.venue, '강당'); assert.equal(c.time, '10:30–12:00'); assert.match(c.url, /dataSid=77$/);
+});
+test('울산·전주·독서IN', () => {
+  const link = id => `<a href="/lib/clib/unit/lecture/view.do?mId=001&lecId=LEC_00${id}">정정화 지역작가 초청 특강 신청기간 2026-12-15 ~ 2026-12-20</a>`;
+  const [[id, url]] = parseUlsanLinks(link(730), T); assert.equal(id, 's730');
+  const [u] = ok(parseUlsanDetail('<b>접수마감</b> [울산도서관]정정화 특강 <dt>일시</dt> 2027-01-22 ~ 2027-01-22 장소 열람실 대상 성인 접수기간 2026-12-15 10:00 ~ 2026-12-20 18:00', T, id, url), 1);
+  assert.equal(u.venue, '울산도서관 열람실'); assert.equal(u.booking.closes, '2026-12-20');
+  const tr = (n, t, who, st) => `<tr><td class="title"><span><!-- x --><img alt=""></span></td><td class="title">${t}</td><td>2027-01-08<br>~2027-01-08</td><td>${who}</td><td>(1/30)</td><td>2026-12-23<br>~2027-01-09</td><td><span>${st}</span><a href="?reUniqId=RE${n}">상세</a></td></tr>`;
+  const [j] = ok(parseJeonju('<div class="lib_program_list">' + tr(1, '[꽃심] 전주시 도서관 지식플랫폼 정통과 디지털의 융합 : 행복은 왜?', '일반시민', '접수중') + tr(2, '[서신] 작가와의 만남', '초등 3학년', '접수중') + tr(3, '[삼천] 독서토론반', '시민', '접수중'), T), 1);
+  assert.equal(j.title, '행복은 왜?'); assert.equal(j.venue, '전주시립 꽃심도서관'); assert.equal(j.booking.closes, '2027-01-08');
+  const ri = (n, t) => `<td class="subject"><a onclick="fnDetail('${n}');"><span>기타</span>${t}</a></td> <td><p>남목도서관</p></td><td>27.01.19~27.01.19</td>`;
+  const [r] = ok(parseReadin('calendarIdx' + ri(5, '[경남] 저자 북토크') + ri(6, '[서울] 저자 북토크') + ri(7, '[부산] 체스교실'), T), 1);
+  assert.equal(r.region, '경남'); assert.equal(isTalk('그림책 작가와 떠나는 여행'), false);
 });

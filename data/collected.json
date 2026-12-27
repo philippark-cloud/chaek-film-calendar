@@ -1,5 +1,22 @@
 [
  {
+  "id": "dureraum-20261207001",
+  "type": "film",
+  "country": "대한민국",
+  "source": "https://www.dureraum.org/bcc/mcontents/progView.do?rbsIdx=60&progCode=20261207001",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "dureraum",
+  "title": "2026 영화의전당 X 부산영화평론가협회: 동시대 영화감독 4인전 - 일기(日記)와 일기(日氣)",
+  "start": "2026-12-13",
+  "end": "2026-12-27",
+  "region": "부산",
+  "city": "해운대구",
+  "venue": "영화의전당",
+  "price": "일반 7,000원",
+  "url": "https://www.dureraum.org/bcc/mcontents/progView.do?rbsIdx=60&progCode=20261207001"
+ },
+ {
   "id": "bandb-20261227-ryg",
   "type": "talk",
   "country": "일본",
@@ -54,6 +71,23 @@
   "url": "https://bookandbeer.com/event/bb20261227a/"
  },
  {
+  "id": "dureraum-20261222001",
+  "type": "film",
+  "country": "대한민국",
+  "source": "https://www.dureraum.org/bcc/mcontents/progView.do?rbsIdx=61&progCode=20261222001",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "dureraum",
+  "title": "오래된 극장 2026: 영국식 로맨스",
+  "start": "2026-12-29",
+  "end": "2027-01-24",
+  "region": "부산",
+  "city": "해운대구",
+  "venue": "영화의전당",
+  "price": "일반 7,000원",
+  "url": "https://www.dureraum.org/bcc/mcontents/progView.do?rbsIdx=61&progCode=20261222001"
+ },
+ {
   "id": "kyobo-S000222172309",
   "type": "talk",
   "title": "보라키즈 - 정재승",
@@ -96,6 +130,54 @@
   "sourceKind": "official",
   "checked": "2026-12-27",
   "via": "kyobo"
+ },
+ {
+  "id": "jeonju-RE0004838",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004838",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "20세기 예술과 키치",
+  "start": "2027-01-05",
+  "end": "2027-01-05",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립 서신도서관",
+  "audience": "일반시민 30명",
+  "note": "도서관이 여는 인문 강연이에요. 강사는 신청 화면에서 확인하세요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "state": "open",
+   "opens": "2026-12-22",
+   "closes": "2027-01-04"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004838"
+ },
+ {
+  "id": "jeonju-RE0004840",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004840",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "생성에서 행동으로, Agentic AI가 바꾸는 미래사회",
+  "start": "2027-01-06",
+  "end": "2027-01-06",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립 꽃심도서관",
+  "audience": "일반시민 30명",
+  "note": "도서관이 여는 인문 강연이에요. 강사는 신청 화면에서 확인하세요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "state": "open",
+   "opens": "2026-12-22",
+   "closes": "2027-01-06"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004840"
  },
  {
   "id": "kyobo-S000222070866",
@@ -142,6 +224,29 @@
   }
  },
  {
+  "id": "jeonju-RE0004839",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004839",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "작가와 함께 상하이를 거닐다",
+  "start": "2027-01-07",
+  "end": "2027-01-07",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립 서신도서관",
+  "audience": "일반시민 30명",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "state": "open",
+   "opens": "2026-12-22",
+   "closes": "2027-01-06"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004839"
+ },
+ {
   "id": "bandb-bb20270107a",
   "type": "talk",
   "country": "일본",
@@ -159,6 +264,30 @@
   "venue": "本屋B&B (시모키타자와)",
   "url": "https://bookandbeer.com/event/bb20270107a/",
   "note": "현장 참가와 온라인 생중계 중 고를 수 있어요."
+ },
+ {
+  "id": "jeonju-RE0004836",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004836",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "현대 언어학의 이해",
+  "start": "2027-01-07",
+  "end": "2027-01-07",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립 인후도서관",
+  "audience": "일반시민 30명",
+  "note": "도서관이 여는 인문 강연이에요. 강사는 신청 화면에서 확인하세요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "state": "open",
+   "opens": "2026-12-24",
+   "closes": "2027-01-05"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004836"
  },
  {
   "id": "kinokuniya-1793670989",
@@ -199,6 +328,56 @@
   "venue": "本屋B&B (시모키타자와)",
   "url": "https://bookandbeer.com/event/bb270108a/",
   "note": "현장 참가와 온라인 생중계 중 고를 수 있어요."
+ },
+ {
+  "id": "jeonju-RE0004842",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004842",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "행복은 왜 그토록 어려운가?",
+  "start": "2027-01-08",
+  "end": "2027-01-08",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립 꽃심도서관",
+  "audience": "일반시민 30명",
+  "note": "도서관이 여는 인문 강연이에요. 강사는 신청 화면에서 확인하세요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "state": "open",
+   "opens": "2026-12-23",
+   "closes": "2027-01-08"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004842"
+ },
+ {
+  "id": "busanlib-4830",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://library.busan.go.kr/busanlibrary/module/teach/detail.do?menu_idx=15&homepage_id=h31&group_idx=11&category_idx=1&teach_idx=4830&large_category_idx=16",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "busanlib",
+  "title": "[마음그릇 원화전 연계] 어린이 체험 \"나의 마음그릇 만들기\" <2차:27.1.9.>",
+  "start": "2027-01-09",
+  "end": "2027-01-09",
+  "time": "14:00–16:00",
+  "region": "부산",
+  "city": "사상구",
+  "venue": "부산도서관 2층 전시실",
+  "audience": "어린이",
+  "note": "작가와의 만남으로 여는 행사예요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "state": "closed",
+   "opens": "2026-12-15",
+   "closes": "2027-01-09"
+  },
+  "url": "https://library.busan.go.kr/busanlibrary/module/teach/detail.do?menu_idx=15&homepage_id=h31&group_idx=11&category_idx=1&teach_idx=4830&large_category_idx=16",
+  "people": "전보라"
  },
  {
   "id": "bandb-20270109-hce",
@@ -302,6 +481,30 @@
   }
  },
  {
+  "id": "jeonju-RE0004835",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004835",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "안녕, 클라라! 네 마음이 궁금한 조쉬아로 부터: 카즈오 이시구로 Klara and the Sun 함께 읽기",
+  "start": "2027-01-12",
+  "end": "2027-01-12",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립 평화도서관",
+  "audience": "일반시민 30명",
+  "note": "도서관이 여는 인문 강연이에요. 강사는 신청 화면에서 확인하세요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "state": "open",
+   "opens": "2026-12-22",
+   "closes": "2027-01-12"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004835"
+ },
+ {
   "id": "aoyama-15630095122685",
   "type": "talk",
   "country": "일본",
@@ -365,6 +568,30 @@
   "note": "현장 참가와 온라인 생중계 중 고를 수 있어요."
  },
  {
+  "id": "jeonju-RE0004849",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004849",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "그림으로 읽는 일본 고전문학",
+  "start": "2027-01-13",
+  "end": "2027-01-13",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립 꽃심도서관",
+  "audience": "일반시민 30명",
+  "note": "도서관이 여는 인문 강연이에요. 강사는 신청 화면에서 확인하세요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "state": "open",
+   "opens": "2026-12-24",
+   "closes": "2027-01-13"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004849"
+ },
+ {
   "id": "kinokuniya-1795826388",
   "type": "talk",
   "country": "일본",
@@ -406,6 +633,30 @@
   "sourceKind": "official",
   "checked": "2026-12-27",
   "via": "kyobo"
+ },
+ {
+  "id": "jeonju-RE0004843",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004843",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "풍요로운 대륙의 역설",
+  "start": "2027-01-14",
+  "end": "2027-01-14",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립도서관",
+  "audience": "일반시민 20명",
+  "note": "도서관이 여는 인문 강연이에요. 강사는 신청 화면에서 확인하세요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "state": "open",
+   "opens": "2026-12-24",
+   "closes": "2027-01-12"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004843"
  },
  {
   "id": "sanseido-10826",
@@ -705,6 +956,29 @@
   }
  },
  {
+  "id": "jeonju-RE0004851",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004851",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "<국화 옆에서>, 그 감동의 언어학적 분석",
+  "start": "2027-01-19",
+  "end": "2027-01-19",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립 송천도서관",
+  "audience": "일반시민 30명",
+  "note": "도서관이 여는 인문 강연이에요. 강사는 신청 화면에서 확인하세요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "opens": "2026-12-29",
+   "closes": "2027-01-17"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004851"
+ },
+ {
   "id": "bandb-20270119-wot",
   "type": "talk",
   "country": "일본",
@@ -722,6 +996,29 @@
   "venue": "本屋B&B (시모키타자와)",
   "url": "https://bookandbeer.com/event/20270119_wot/",
   "note": "현장 참가와 온라인 생중계 중 고를 수 있어요."
+ },
+ {
+  "id": "jeonju-RE0004850",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004850",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "시 한 잔의 여유",
+  "start": "2027-01-20",
+  "end": "2027-01-20",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립 평화도서관",
+  "audience": "일반시민 30명",
+  "note": "도서관이 여는 인문 강연이에요. 강사는 신청 화면에서 확인하세요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "opens": "2026-12-30",
+   "closes": "2027-01-20"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004850"
  },
  {
   "id": "bandb-bb20270121a",
@@ -781,6 +1078,29 @@
   "venue": "本屋B&B (시모키타자와)",
   "url": "https://bookandbeer.com/event/bb270122a/",
   "note": "현장 참가와 온라인 생중계 중 고를 수 있어요."
+ },
+ {
+  "id": "jeonju-RE0004837",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004837",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "노자의 처세술",
+  "start": "2027-01-22",
+  "end": "2027-01-22",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립 평화도서관",
+  "audience": "일반시민 30명",
+  "note": "도서관이 여는 인문 강연이에요. 강사는 신청 화면에서 확인하세요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "opens": "2027-01-01",
+   "closes": "2027-01-22"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004837"
  },
  {
   "id": "bandb-bb20270123a",
@@ -943,6 +1263,29 @@
   "time": "19:00–21:30",
   "venue": "本屋B&B (시모키타자와)",
   "url": "https://bookandbeer.com/event/bb270909criticism-sasa05/"
+ },
+ {
+  "id": "jeonju-RE0004852",
+  "type": "talk",
+  "country": "대한민국",
+  "source": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004852",
+  "sourceKind": "official",
+  "checked": "2026-12-27",
+  "via": "jeonju",
+  "title": "AI와 철학적 대화하기",
+  "start": "2027-01-27",
+  "end": "2027-01-27",
+  "region": "전북",
+  "city": "전주",
+  "venue": "전주시립 송천도서관",
+  "audience": "일반시민 30명",
+  "note": "도서관이 여는 인문 강연이에요. 강사는 신청 화면에서 확인하세요.",
+  "booking": {
+   "method": "도서관 누리집 신청",
+   "opens": "2026-12-29",
+   "closes": "2027-01-26"
+  },
+  "url": "https://lib.jeonju.go.kr/index.jeonju?menuCd=DOM_000000102002001000&reUniqId=RE0004852"
  },
  {
   "id": "aoyama-15555592159485",

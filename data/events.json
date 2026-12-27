@@ -873,5 +873,21 @@
   "time": "19:30",
   "people": "정서연",
   "note": "성남 독서 커뮤니티 ‘서른앓이’가 열고, 수익금은 전액 기부해요."
+ },
+ {
+  "id": "bisff-2027",
+  "type": "film",
+  "title": "제44회 부산국제단편영화제",
+  "start": "2027-04-22",
+  "end": "2027-04-27",
+  "country": "대한민국",
+  "region": "부산",
+  "city": "부산",
+  "url": "https://www.bisff.org/",
+  "source": "https://filmmakers.festhome.com/festival/12",
+  "sourceKind": "list",
+  "checked": "2026-12-27",
+  "titleEn": "Busan International Short Film Festival BISFF",
+  "note": "영화제는 2027년 4월에 연다고 발표했어요. 날짜는 출품 안내에 적힌 일정이에요."
  }
 ]

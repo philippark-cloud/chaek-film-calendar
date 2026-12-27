@@ -55,7 +55,7 @@ function render() {
   seg($('#scopes'), [['', '국내외'], ['kr', '국내'], ['abroad', '해외']], f.scope, 'scope');
   seg($('#views'), Object.entries(VIEWS), f.view, 'view');
   $$('[data-quick]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.quick === f.quick); b.querySelector('b').textContent = filterEvents(EVENTS, { ...f, quick: b.dataset.quick }).length; });
-  const cnt = new Map(); filterEvents(EVENTS, { ...f, place: '' }).forEach(e => { const k = placeKey(e); if (k) cnt.set(k, (cnt.get(k) || 0) + 1); });
+  const cnt = new Map(); filterEvents(EVENTS, { ...f, place: '' }).forEach(e => { const k = placeKey(e); if (k && !Object.hasOwn(AREAS, k)) cnt.set(k, (cnt.get(k) || 0) + 1); });
   if (f.place && !Object.hasOwn(AREAS, f.place) && !cnt.has(f.place)) cnt.set(f.place, 0);
   $('#places').innerHTML = Object.entries(AREAS).filter(([k]) => k === f.place || !f.scope || (f.scope === 'abroad') === (k === 'tokyo')).map(([k, [l]]) => `<button type="button" class="area" data-set="place" data-v="${k}" aria-pressed="${k === f.place}">${l} <b>${filterEvents(EVENTS, { ...f, place: k }).length}</b></button>`).join('') + [...cnt].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko')).map(([k, n]) => `<button type="button" data-set="place" data-v="${esc(k)}" aria-pressed="${k === f.place}">${esc(k)} <b>${n}</b></button>`).join('');
   $('#count').textContent = `${ev.length}개 일정`;
