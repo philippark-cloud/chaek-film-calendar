@@ -9,6 +9,14 @@ const today = todayKST(); let failed = 0;
 const KOREA_ONLY = new Set(['jeonju']);
 // 오래된 '신청 가능'은 믿을 수 없으므로 상태만 지운다.
 const stale = key => prev.filter(e => e.via === key).map(e => (e.checked < today && e.booking?.state === 'open' ? { ...e, booking: { ...e.booking, state: undefined } } : e));
+// 연결이 잠깐 끊기는 출처는 30초 뒤 한 번만 더 시도한다. 거절(HTTP 오류)이나 구조 변경은 다시 하지 않는다.
+const twice = async fn => {
+  try { return await fn(); } catch (err) {
+    if (!/TIMEOUT|timeout|ECONN|EAI_AGAIN|SOCKET/.test(err.message)) throw err;
+    await new Promise(r => setTimeout(r, 30_000));
+    return fn();
+  }
+};
 const parts = await Promise.all(Object.entries(SOURCES).map(async ([key, [name, run]]) => {
   if (process.env.GITHUB_ACTIONS && KOREA_ONLY.has(key)) {
     const keep = stale(key);
@@ -16,7 +24,7 @@ const parts = await Promise.all(Object.entries(SOURCES).map(async ([key, [name, 
     return keep;
   }
   try {
-    const got = (await run(today, get)).filter(e => { const bad = validate(e); if (bad.length) console.warn(`  제외 ${e.id}: ${bad.join(', ')}`); return !bad.length; });
+    const got = (await twice(() => run(today, get))).filter(e => { const bad = validate(e); if (bad.length) console.warn(`  제외 ${e.id}: ${bad.join(', ')}`); return !bad.length; });
     console.log(`${name}: ${got.length}건`);
     return got;
   } catch (err) {
