@@ -59,4 +59,4 @@ robots.txt가 허용하는 경로만, 수집기 이름을 밝히고 읽는다. �
 
 ### 국내 컴퓨터에서 매일 수집
 
-GitHub 서버는 해외에 있어 부산·울산·전주 도서관 연결이 끊길 때가 있다. 그래서 국내 맥에서 `scripts/local-update.sh`를 매일 오전 7시 10분에 돌린다(launchd `com.chaekfilm.collect`). 전용 복사본에서만 실행되고, `data/collected.json`이 바뀌었을 때만 올린다.
+GitHub 서버는 해외에 있어 국내 도서관 절반가량이 접속을 막는다. 거기서는 되는 곳만 갱신하고 막힌 것은 실패로 세지 않는다. 전국 도서관을 매일 갱신하는 것은 국내 수집이다. 그래서 국내 맥에서 `scripts/local-update.sh`를 매일 오전 7시 10분에 돌린다(launchd `com.chaekfilm.collect`). 전용 복사본에서만 실행되고, `data/collected.json`이 바뀌었을 때만 올린다.
