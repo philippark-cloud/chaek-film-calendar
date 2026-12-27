@@ -1,0 +1,43 @@
+name: 수집과 배포
+on:
+  schedule: [{ cron: '20 21 * * *' }] # 매일 오전 6시 20분(한국)
+  workflow_dispatch:
+  push: { branches: [main] }
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: 일정 수집 (실패한 출처는 지난 결과 유지)
+        id: collect
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node scripts/collect.mjs
+      - run: node --test
+      - id: base
+        uses: actions/configure-pages@v6
+      - run: node scripts/build.mjs
+        env:
+          SITE_URL: ${{ steps.base.outputs.base_url }}
+          CONTACT_URL: ${{ github.server_url }}/${{ github.repository }}/issues/new
+      - name: 바뀐 일정 저장
+        if: github.event_name != 'push'
+        run: |
+          git diff --quiet -- data/collected.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '일정 자동 갱신' -- data/collected.json
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+      - id: pages
+        uses: actions/deploy-pages@v5
+      - name: 수집 실패 알리기
+        if: steps.collect.outcome == 'failure'
+        run: echo '::error::일부 출처를 수집하지 못했어요. 일정 수집 단계의 기록을 확인하세요.' && exit 1

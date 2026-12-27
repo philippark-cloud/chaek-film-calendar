@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>책과영화 캘린더 — 영화제와 저자 강연 일정</title>
+<meta name="description" content="국내외 영화제, 저자 강연, 도서전 일정과 신청 기간을 한곳에서 찾고 내 일정으로 묶어 보세요.">
+<meta property="og:title" content="책과영화 캘린더"><meta property="og:description" content="국내외 영화제, 저자 강연, 도서전 일정과 신청 기간">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="logo" href="./"><i></i>책과영화</a>
+<nav><a href="#all" data-nav="all">일정</a><a href="#mine" data-nav="mine">내 일정 <b id="mineN">0</b></a></nav></header>
+<main>
+<section id="viewAll">
+<div class="intro"><div><h1><em class="film">영화제</em>와 <em class="talk">저자 강연</em>을<br>찾아다니는 달력</h1><p id="summary"></p></div>
+<div class="quick" role="group" aria-label="빠른 보기">
+<button type="button" data-quick="open"><span>지금 신청 가능</span><b></b></button>
+<button type="button" data-quick="closing"><span>7일 안에 마감</span><b></b></button>
+<button type="button" data-quick="near"><span>30일 안에 열려요</span><b></b></button></div></div>
+<div class="tools">
+<div class="seg" role="group" aria-label="종류" id="types"></div>
+<div class="seg" role="group" aria-label="지역 범위" id="scopes"></div>
+<input id="q" type="search" placeholder="행사, 작가, 도시" aria-label="행사, 작가, 도시 검색">
+<div class="seg" role="group" aria-label="보기 방식" id="views"></div></div>
+<div class="chips" id="places" role="group" aria-label="지역과 나라"></div>
+<p id="count" class="sub" role="status"></p>
+<div id="out"></div>
+</section>
+<section id="viewMine" hidden>
+<div class="mhead"><h1>내 일정</h1><div class="acts"><button class="btn main" type="button" id="addBtn">직접 추가</button><button class="btn" type="button" id="icsBtn">캘린더 파일 받기</button></div></div>
+<p class="sub">담은 일정은 이 브라우저에만 저장돼요. 캘린더 파일에는 신청 시작·마감 알림도 들어 있어요.</p>
+<div id="mineOut"></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dlgT"><form id="form"><h2 id="dlgT">일정 직접 추가</h2>
+<label>행사 이름<input name="title" required maxlength="120"></label>
+<label>종류<select name="type"></select></label>
+<div class="two"><label>시작일<input name="start" type="date" required></label><label>종료일 (선택)<input name="end" type="date"></label></div>
+<label>시작 시간 (하루 행사, 한국 시간)<input name="time" type="time"></label>
+<label>장소 (선택)<input name="venue" maxlength="120"></label>
+<label>신청 마감일 (선택)<input name="closes" type="date"></label>
+<label>안내 링크 (선택)<input name="url" type="url" placeholder="https://"></label>
+<p class="err" id="formErr" role="alert"></p>
+<div class="acts"><button class="btn main" type="submit">추가</button><button class="btn" type="button" id="cancel">닫기</button></div></form></dialog>
+<footer><!--contact--><p>일정은 바뀔 수 있어요. 예매하거나 떠나기 전에 공식 안내를 확인하세요.</p><p id="built"></p></footer>
+<script type="module" src="app.js"></script>
+</body></html>
