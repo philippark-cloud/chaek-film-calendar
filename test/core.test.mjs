@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { status, overlaps, nearby, filterEvents, toICS, validate, esc, safeUrl, todayKST, fmtRange, dedupe, sameEvent } from '../lib/core.mjs';
+import { status, overlaps, nearby, filterEvents, toICS, validate, inPlace, esc, safeUrl, todayKST, fmtRange, dedupe, sameEvent } from '../lib/core.mjs';
 import { parseSeoul, parseKyobo } from '../lib/sources.mjs';
 import { parseGangnam, parseBandB, parseKinokuniya, parseAoyama, parseTsutaya, parseSanseido } from '../lib/sources-regional.mjs';
 import { parseBusanLib, parseDureraum, parseCalendar, parseUlsanLinks, parseUlsanDetail, parseJeonju, parseReadin, isTalk } from '../lib/sources-korea.mjs';
 import { parseList, parseDetail, isLecture, SITES } from '../lib/sources-libraries.mjs';
-import { parseInabooks, parseJinbu, parseEventus } from '../lib/sources-bookshops.mjs';
+import { parseInabooks, parseJinbu, parseEventus, parseRuntreeDetail } from '../lib/sources-bookshops.mjs';
 import { SOURCES } from '../lib/sources.mjs';
 import { row, detail } from '../lib/view.mjs';
 const at = s => Date.parse(`${s}+09:00`);
@@ -158,3 +158,15 @@ test('겹치는 행사는 하나로, 다른 행사는 그대로', () => {
   assert.ok(!sameEvent(ev({ time: '10:00' }), ev({ time: '14:00' })));
 });
 test('한국과 일본 일정만 받는다', () => { assert.ok(validate(ev({ country: '프랑스' })).includes('country')); assert.ok(!validate(ev({ country: '일본' })).includes('country')); });
+
+test('런트리: 요일로 연도를 가려 지난 행사는 빼고 앞으로 열릴 것만 남긴다', () => {
+  const page = b => `<div id="prdDetail" class="d"><p>${b}</p></div><h3>REVIEW</h3> LIST 1월 9일 (토)`;
+  const film = page('월간 영화 4월 2일 (목) &lt;파반느&gt; PM 7:30 - 9:30 (영화 감상) 5월 7일 (목) &lt;애프터 썬&gt; PM 7:30 6월 4일 &lt;존 오브 인터레스트&gt; PM 7:30');
+  const got = parseRuntreeDetail(film, 300, '', '2026-05-01');
+  assert.deepEqual(got.map(e => [e.type, e.title, e.start, e.time]), [['film', '런트리 월간 영화: 애프터 썬', '2026-05-07', '19:30'], ['film', '런트리 월간 영화: 존 오브 인터레스트', '2026-06-04', '19:30']]);
+  got.forEach(e => assert.deepEqual(validate(e), []));
+  assert.equal(inPlace(got[0], 'bookshop') && inPlace(got[0], 'gangnam-seongnam'), true);
+  assert.equal(parseRuntreeDetail(film, 300, '', '2026-12-28').length, 0);
+  assert.equal(parseRuntreeDetail(page('&lt;로봇&gt; 북토크 1월 9일 (토) 오전 11시'), 1, '작가 북토크', '2026-12-28')[0].start, '2027-01-09');
+  assert.equal(parseRuntreeDetail(page('북토크 1월 9일 오전 11시'), 1, '작가 북토크', '2026-12-28').length, 0);
+});
