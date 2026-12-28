@@ -550,7 +550,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/270111murmurformen6",
@@ -562,7 +562,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/270111murmurformen6",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -636,7 +637,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/2027-1-12",
@@ -648,7 +649,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/2027-1-12",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -900,7 +902,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/1-16-2027f",
@@ -912,7 +914,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/1-16-2027f",
   "price": "3,300엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -961,7 +964,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/2027-1-17",
@@ -973,7 +976,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/2027-1-17",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -1286,7 +1290,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/2027-1-24-b",
@@ -1298,7 +1302,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/2027-1-24-b",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -1348,7 +1353,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/translation-26",
@@ -1360,7 +1365,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/translation-26",
   "price": "19,800엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -1474,13 +1480,34 @@
   "via": "pyeongtaek"
  },
  {
+  "id": "kinokuniya-1798102870",
+  "type": "talk",
+  "country": "일본",
+  "region": null,
+  "city": "도쿄",
+  "sourceKind": "official",
+  "checked": "2026-12-28",
+  "via": "kinokuniya",
+  "lang": "ja",
+  "source": "https://store.kinokuniya.co.jp/event/1798102870/",
+  "end": "2027-01-29",
+  "title": "【3階アカデミック・ラウンジ】『本をたがやす——しあわせになるための読書』【コトニ社】刊行記念 今福龍太トークイベント「なぜ、わたしたちは本を読むのか？」",
+  "start": "2027-01-29",
+  "time": "18:30",
+  "venue": "紀伊國屋書店 新宿本店",
+  "url": "https://store.kinokuniya.co.jp/event/1798102870/",
+  "booking": {
+   "method": "서점 예약"
+  }
+ },
+ {
   "id": "aoyama-15555592159485",
   "type": "talk",
   "country": "일본",
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/1-30-2027s",
@@ -1492,7 +1519,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/1-30-2027s",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -1539,7 +1567,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/1-31-ryuko4event",
@@ -1551,7 +1579,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/1-31-ryuko4event",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -1712,13 +1741,34 @@
   }
  },
  {
+  "id": "kinokuniya-1798002692",
+  "type": "talk",
+  "country": "일본",
+  "region": null,
+  "city": "도쿄",
+  "sourceKind": "official",
+  "checked": "2026-12-28",
+  "via": "kinokuniya",
+  "lang": "ja",
+  "source": "https://store.kinokuniya.co.jp/event/1798002692/",
+  "end": "2027-02-15",
+  "title": "『浪曲三味線ここにあり 曲師が綴る衝立の向こう側』（四六社）刊行記念 沢村さくら×真山隼人 浪曲実演・トーク＆サイン会",
+  "start": "2027-02-15",
+  "time": "18:30",
+  "venue": "紀伊國屋書店 新宿本店",
+  "url": "https://store.kinokuniya.co.jp/event/1798002692/",
+  "booking": {
+   "method": "서점 예약"
+  }
+ },
+ {
   "id": "aoyama-15602889031933",
   "type": "talk",
   "country": "일본",
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/2027-2-16",
@@ -1730,7 +1780,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/2027-2-16",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
