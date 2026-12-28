@@ -59,6 +59,7 @@ function render() {
   if (f.place && !Object.hasOwn(AREAS, f.place) && !cnt.has(f.place)) cnt.set(f.place, 0);
   $('#places').innerHTML = Object.entries(AREAS).filter(([k]) => k === f.place || !f.scope || (f.scope === 'jp') === (k === 'tokyo')).map(([k, [l]]) => `<button type="button" class="area" data-set="place" data-v="${k}" aria-pressed="${k === f.place}">${l} <b>${filterEvents(EVENTS, { ...f, place: k }).length}</b></button>`).join('') + [...cnt].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko')).map(([k, n]) => `<button type="button" data-set="place" data-v="${esc(k)}" aria-pressed="${k === f.place}">${esc(k)} <b>${n}</b></button>`).join('');
   $('#count').textContent = `${ev.length}개 일정`;
+  $('#shopHint').hidden = f.place !== 'bookshop';
   $('#out').innerHTML = !ev.length ? `<div class="empty"><p>조건에 맞는 일정이 없어요.</p><button class="btn" type="button" id="reset">조건 모두 지우기</button></div>` : { list: listView, cal: calView, year: yearView }[f.view](ev);
   const u = new URLSearchParams(Object.entries(f).filter(([k, v]) => v && !(k === 'view' && v === 'list')));
   history.replaceState(null, '', `${location.pathname}${u.size ? `?${u}` : ''}${location.hash}`);
