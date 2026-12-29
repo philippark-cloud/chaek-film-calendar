@@ -930,29 +930,6 @@
   "url": "https://jinbocho.books-sanseido.co.jp/events/10833"
  },
  {
-  "id": "aoyama-15467744690429",
-  "type": "talk",
-  "country": "일본",
-  "region": null,
-  "city": "도쿄",
-  "sourceKind": "official",
-  "checked": "2026-12-29",
-  "via": "aoyama",
-  "lang": "ja",
-  "source": "https://aoyamabc.jp/collections/event/products/1-16-2027f",
-  "end": "2027-01-16",
-  "title": "「代打の神様」八木裕が語る、新庄ファイターズ改革の舞台裏 『新庄監督に学ぶ 弱い組織を強い組織に変える方法』出版記念トークイベント",
-  "start": "2027-01-16",
-  "time": "18:00–19:30",
-  "venue": "青山ブックセンター本店 (오모테산도)",
-  "url": "https://aoyamabc.jp/collections/event/products/1-16-2027f",
-  "price": "3,300엔",
-  "booking": {
-   "method": "온라인 예매",
-   "state": "open"
-  }
- },
- {
   "id": "kinokuniya-1796880795",
   "type": "talk",
   "country": "일본",
@@ -971,6 +948,29 @@
   "url": "https://store.kinokuniya.co.jp/event/1796880795/",
   "booking": {
    "method": "서점 예약"
+  }
+ },
+ {
+  "id": "aoyama-15467744690429",
+  "type": "talk",
+  "country": "일본",
+  "region": null,
+  "city": "도쿄",
+  "sourceKind": "official",
+  "checked": "2026-12-29",
+  "via": "aoyama",
+  "lang": "ja",
+  "source": "https://aoyamabc.jp/collections/event/products/1-16-2027f",
+  "end": "2027-01-16",
+  "title": "【開催中止】「代打の神様」八木裕が語る、新庄ファイターズ改革の舞台裏 『新庄監督に学ぶ 弱い組織を強い組織に変える方法』出版記念トークイベント",
+  "start": "2027-01-16",
+  "time": "18:00–19:30",
+  "venue": "青山ブックセンター本店 (오모테산도)",
+  "url": "https://aoyamabc.jp/collections/event/products/1-16-2027f",
+  "price": "3,300엔",
+  "booking": {
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
