@@ -578,7 +578,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/270111murmurformen6",
@@ -590,7 +590,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/270111murmurformen6",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -664,7 +665,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/2027-1-12",
@@ -676,7 +677,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/2027-1-12",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -968,7 +970,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/1-16-2027f",
@@ -980,7 +982,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/1-16-2027f",
   "price": "3,300엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -1008,7 +1011,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/2027-1-17",
@@ -1020,7 +1023,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/2027-1-17",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -1375,7 +1379,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/2027-1-24-b",
@@ -1387,7 +1391,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/2027-1-24-b",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -1437,7 +1442,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/translation-26",
@@ -1449,7 +1454,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/translation-26",
   "price": "19,800엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -1610,7 +1616,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/1-30-2027s",
@@ -1622,7 +1628,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/1-30-2027s",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -1669,7 +1676,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/1-31-ryuko4event",
@@ -1681,7 +1688,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/1-31-ryuko4event",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
@@ -1934,7 +1942,7 @@
   "region": null,
   "city": "도쿄",
   "sourceKind": "official",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "via": "aoyama",
   "lang": "ja",
   "source": "https://aoyamabc.jp/collections/event/products/2027-2-16",
@@ -1946,7 +1954,8 @@
   "url": "https://aoyamabc.jp/collections/event/products/2027-2-16",
   "price": "1,650엔",
   "booking": {
-   "method": "온라인 예매"
+   "method": "온라인 예매",
+   "state": "open"
   }
  },
  {
